@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mastering Combat</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="guides.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-brand">
+            GAME GUIDES
+        </div>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open Menu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <div class="dropdown">
+                <a href="#guides" class="dropbtn">Game Guides</a>
+
+                <div class="dropdown-content">
+                    <a href="#guides">All Guides</a>
+                    <a href="guide1.html">Combat Guide</a>
+                    <a href="guide2.html">Resources Guide</a>
+                    <a href="guide3.html">Exploration Guide</a>
+                </div>
+            </div>
+
+            <a href="#home">Home</a>
+            <a href="minigame.html">Mini Game</a>
+            <a href="#about">About Us</a>
+            <a href="#shop">Shop</a>
+            <a href="#guides">Guides</a>
+            <a href="login.html">Logout</a>
+            <a href="#contact">Contact Us</a>
+
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <section class="hero">
+            <h1>MASTERING COMBAT</h1>
+
+            <p class="hero-subtitle">
+                Learn the art. Master the battlefield.
+            </p>
+        </section>
+
+
+        <section class="guide-container" id="guides">
+
+            <div class="guide-card">
+
+                <div class="card-content">
+                    <p>
+                        🔥 <strong>Epic / Cinematic</strong><br><br>
+
+                        Combat mastery is forged, not given.
+                        Every dodge is deliberate.
+                        Every strike has purpose.
+
+                        You don’t rush the fight—you control it.
+                        Enemies fall not because you’re faster,
+                        but because you’re smarter.
+
+                        The battlefield rewards patience.
+                        Mistakes are punished.
+                        Mastery is unforgettable.
+                    </p>
+                </div>
+
+                <img
+                    class="images"
+                    src="epic-sword-battle-fight-in-arena_16x9-cover.jpg"
+                    alt="Epic sword battle"
+                >
+
+            </div>
+
+
+            <div class="guide-card">
+
+                <div class="card-content">
+                    <p>
+                        ⚔️ <strong>Skill-Based / Hardcore</strong><br><br>
+
+                        Victory doesn’t come from power alone.
+                        It comes from precision.
+
+                        Frame timing.
+                        Perfect spacing.
+                        Resource control.
+
+                        Learn the system—or the system learns you.
+                        Outplay, adapt, survive.
+                    </p>
+                </div>
+
+                <img
+                    class="images"
+                    src="stickman-fighter-epic-battle-2.jpg"
+                    alt="Stickman fighter battle"
+                >
+
+            </div>
+
+
+            <div class="guide-card">
+
+                <div class="card-content">
+                    <p>
+                        🧠 <strong>Tactical / Strategic</strong><br><br>
+
+                        Combat is a conversation.
+                        Every move invites a response.
+
+                        Bait the attack.
+                        Break their rhythm.
+                        Turn defense into offense.
+
+                        Those who think ahead don’t just win—they dominate.
+
+                        Style isn’t optional—it’s inevitable.
+                    </p>
+                </div>
+
+                <img
+                    class="images"
+                    src="sunwoo-epic-fight.jpg"
+                    alt="Epic tactical fight"
+                >
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close Menu" : "Open Menu"
+            );
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+
+        // Close menu when clicking a normal navigation link
+        document.querySelectorAll(".nav-links > a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                menuToggle.classList.remove("active");
+
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open Menu");
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blur Guess</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0d0d0d;
+    color:white;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+.game-container{
+    max-width:1100px;
+    margin:auto;
+}
+
+img{
+    width:100%;
+    max-height:650px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:filter 0.5s linear;
+    box-shadow:0 0 40px rgba(0,0,0,0.8);
+}
+
+input{
+    padding:12px;
+    width:50%;
+    font-size:18px;
+    border-radius:6px;
+    border:none;
+    margin-top:15px;
+}
+
+button{
+    padding:12px 18px;
+    font-size:18px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+    background:#00c853;
+    color:white;
+    margin-left:8px;
+}
+
+button:hover{
+    background:#00e676;
+}
+
+.info{
+    margin-top:20px;
+    font-size:20px;
+}
+
+.score{
+    font-size:24px;
+    margin-top:10px;
+    color:#ffd600;
+}
+
+#message{
+    margin-top:15px;
+    font-size:20px;
+}
+
+#endScreen{
+    display:none;
+    margin-top:40px;
+}
+
+#leaderboard{
+    max-width:400px;
+    margin:auto;
+    text-align:left;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🎮 Blur Guess</h1>
+<p>Each image gives you a full 60 seconds!</p>
+
+<div class="game-container">
+
+<img id="gameImage" src="" alt="Blurred Game">
+
+<br>
+
+<input type="text" id="guessInput" placeholder="Type your guess here...">
+<button onclick="checkGuess()">Submit</button>
+<button onclick="startGame()">Next Game</button>
+
+<div class="info">
+⏳ Time Left: <span id="timeLeft">60</span>s
+</div>
+
+<div class="score">
+⭐ Score: <span id="score">0</span>
+</div>
+
+<div id="message"></div>
+
+</div>
+
+
+<div id="endScreen">
+
+<h2>🏁 Game Finished!</h2>
+<h3>Your Score: <span id="finalScore"></span></h3>
+
+<input type="text" id="playerName" placeholder="Enter your name">
+
+<br><br>
+
+<button onclick="saveScore()">Save Score</button>
+<button onclick="restartGame()">Play Again</button>
+
+<h2 style="margin-top:40px;">🏆 Leaderboard</h2>
+
+<ol id="leaderboard"></ol>
+
+</div>
+
+
+<script>
+
+const games = [
+{title:"Mafia 2",image:"./mafia2de2.jpg"},
+{title:"Grand Theft Auto V",image:"./gta5.jpg"},
+{title:"Minecraft",image:"./minecraft.jpg"},
+{title:"Fortnite",image:"./fortnite.jpg"},
+{title:"Call of Duty",image:"./cod.jpg"},
+{title:"The Legend of Zelda",image:"./zelda.jpg"},
+{title:"Red Dead Redemption 2",image:"./RDR2.jpg"},
+{title:"Among Us",image:"./amogus.jpg"},
+{title:"Elden Ring",image:"./eldenring.jpg"},
+{title:"Roblox",image:"./roblox.jpg"}
+];
+
+let shuffledGames=[];
+let gameIndex=0;
+
+let currentGame;
+let timer;
+let timeRemaining=60;
+let score=0;
+let roundActive=false;
+let gameFinished=false;
+
+const imageEl=document.getElementById("gameImage");
+const guessInput=document.getElementById("guessInput");
+const timeEl=document.getElementById("timeLeft");
+const scoreEl=document.getElementById("score");
+const messageEl=document.getElementById("message");
+
+const endScreen=document.getElementById("endScreen");
+const finalScoreEl=document.getElementById("finalScore");
+const leaderboardEl=document.getElementById("leaderboard");
+
+
+function shuffle(array){
+return array.sort(()=>Math.random()-0.5);
+}
+
+
+const preloadedImages={};
+
+games.forEach(game=>{
+const img=new Image();
+img.src=game.image;
+preloadedImages[game.image]=img;
+});
+
+
+function startGame(){
+
+if(gameFinished) return;
+
+clearInterval(timer);
+
+if(shuffledGames.length===0){
+shuffledGames=shuffle([...games]);
+}
+
+if(gameIndex>=shuffledGames.length){
+endGame();
+return;
+}
+
+roundActive=true;
+currentGame=shuffledGames[gameIndex];
+
+imageEl.style.transition="none";
+imageEl.style.filter="blur(60px)";
+imageEl.src=preloadedImages[currentGame.image].src;
+
+requestAnimationFrame(()=>{
+imageEl.style.transition="filter 0.5s linear";
+});
+
+timeRemaining=60;
+guessInput.value="";
+messageEl.textContent="";
+timeEl.textContent=timeRemaining;
+
+timer=setInterval(()=>{
+
+timeRemaining--;
+timeEl.textContent=timeRemaining;
+
+updateBlur();
+
+if(timeRemaining<=0){
+endRound(false);
+}
+
+},1000);
+
+}
+
+
+function updateBlur(){
+
+const progress=(60-timeRemaining)/60;
+const maxBlur=60;
+const blurAmount=maxBlur*(1-progress);
+
+imageEl.style.filter=`blur(${blurAmount}px)`;
+
+}
+
+
+function endRound(won){
+
+clearInterval(timer);
+roundActive=false;
+
+imageEl.style.filter="blur(0px)";
+
+if(!won){
+messageEl.textContent="⛔ Time's up! The answer was: "+currentGame.title;
+}
+
+gameIndex++;
+
+}
+
+
+function endGame(){
+
+gameFinished=true;
+
+document.querySelector(".game-container").style.display="none";
+
+endScreen.style.display="block";
+
+finalScoreEl.textContent=score;
+
+loadLeaderboard();
+
+}
+
+
+function normalize(str){
+return str.toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+
+
+function levenshtein(a,b){
+
+const matrix=[];
+
+for(let i=0;i<=b.length;i++) matrix[i]=[i];
+for(let j=0;j<=a.length;j++) matrix[0][j]=j;
+
+for(let i=1;i<=b.length;i++){
+for(let j=1;j<=a.length;j++){
+
+if(b[i-1]===a[j-1]){
+matrix[i][j]=matrix[i-1][j-1];
+}else{
+matrix[i][j]=Math.min(
+matrix[i-1][j-1]+1,
+matrix[i][j-1]+1,
+matrix[i-1][j]+1
+);
+}
+
+}
+}
+
+return matrix[b.length][a.length];
+
+}
+
+
+function checkGuess(){
+
+if(!roundActive) return;
+
+const userGuess=normalize(guessInput.value);
+const correctAnswer=normalize(currentGame.title);
+
+const distance=levenshtein(userGuess,correctAnswer);
+
+if(distance<=0){
+
+let points=Math.floor((timeRemaining/60)*100);
+
+score+=points;
+
+scoreEl.textContent=score;
+
+messageEl.textContent=`✅ Correct! You earned ${points} points!`;
+
+endRound(true);
+
+}else{
+
+messageEl.textContent="❌ Try again!";
+
+}
+
+}
+
+
+guessInput.addEventListener("keydown",function(e){
+if(e.key==="Enter"){
+checkGuess();
+}
+});
+
+
+function getLeaderboard(){
+return JSON.parse(localStorage.getItem("blurGuessLeaderboard"))||[];
+}
+
+
+function saveScore(){
+
+const name=document.getElementById("playerName").value||"Anonymous";
+
+let leaderboard=getLeaderboard();
+
+leaderboard.push({
+name:name,
+score:score
+});
+
+leaderboard.sort((a,b)=>b.score-a.score);
+
+leaderboard=leaderboard.slice(0,10);
+
+localStorage.setItem("blurGuessLeaderboard",JSON.stringify(leaderboard));
+
+loadLeaderboard();
+
+}
+
+
+function loadLeaderboard(){
+
+const leaderboard=getLeaderboard();
+
+leaderboardEl.innerHTML="";
+
+leaderboard.forEach(player=>{
+
+const li=document.createElement("li");
+
+li.textContent=`${player.name} — ${player.score}`;
+
+leaderboardEl.appendChild(li);
+
+});
+
+}
+
+
+function restartGame(){
+
+location.reload();
+
+}
+
+
+startGame();
+
+</script>
+
+</body>
+</html>

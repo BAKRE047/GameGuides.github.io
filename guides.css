@@ -1,0 +1,496 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(circle at top, rgb(255, 255, 255) 0%, #111 45%, #070707 100%);
+    color: #000000;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 40px;
+
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 2px solid #333;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Logo */
+
+.nav-brand {
+    font-family: "Press Start 2P", cursive;
+    font-size: 14px;
+    color: #ffcc00;
+    white-space: nowrap;
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-left: auto;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+
+    padding: 12px 15px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #ffcc00;
+    background: #222;
+}
+
+
+/* =========================
+   DROPDOWN
+========================= */
+
+.dropdown {
+    position: relative;
+}
+
+.dropbtn {
+    display: block;
+}
+
+.dropdown-content {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 190px;
+
+    background: #ffffff;
+    border: 1px solid #333;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 14px 16px;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* =========================
+   HAMBURGER
+========================= */
+
+.menu-toggle {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: #fff;
+
+    font-size: 30px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    padding: 8px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+
+    padding: 90px 20px 60px;
+}
+
+.hero h1 {
+    font-family: "Press Start 2P", cursive;
+
+    font-size: clamp(28px, 5vw, 60px);
+
+    color: #ffcc00;
+
+    text-shadow:
+        4px 4px 0 #7a5200,
+        0 0 25px rgba(255, 204, 0, 0.3);
+
+    letter-spacing: 2px;
+}
+
+.hero-subtitle {
+    margin-top: 25px;
+
+    color: #aaa;
+
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   GUIDE CARDS
+========================= */
+
+.guide-container {
+    width: min(1200px, 90%);
+
+    margin: 0 auto 80px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+.guide-card {
+    background: linear-gradient(
+        145deg,
+        #222,
+        #111
+    );
+
+    border: 1px solid #3a3a3a;
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.5);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+.guide-card:hover {
+    transform: translateY(-10px);
+
+    border-color: #ffcc00;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(255, 204, 0, 0.15);
+}
+
+
+/* Card text */
+
+.card-content {
+    padding: 28px;
+    min-height: 330px;
+}
+
+.guide-card p {
+    color: #ddd;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.guide-card strong {
+    color: #ffcc00;
+
+    font-size: 16px;
+}
+
+
+/* Card images */
+
+.images {
+    width: 100%;
+    height: 220px;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-top: 1px solid #333;
+
+    transition: transform 0.4s ease;
+}
+
+.guide-card:hover .images {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media screen and (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links a {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .guide-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        height: 65px;
+        min-height: 65px;
+
+        padding: 0 18px;
+
+        justify-content: space-between;
+    }
+
+
+    /* Keep logo on left */
+
+    .nav-brand {
+        font-size: 11px;
+    }
+
+
+    /* Hamburger is TOP RIGHT */
+
+    .menu-toggle {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 45px;
+        height: 45px;
+
+        margin-left: auto;
+
+        z-index: 1100;
+    }
+
+    .menu-toggle:hover {
+        color: #ffcc00;
+    }
+
+
+    /* Mobile menu */
+
+    .nav-links {
+        position: absolute;
+
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        margin: 0;
+
+        background: rgba(10, 10, 10, 0.98);
+
+        border-bottom: 2px solid #333;
+
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+
+        /* Hidden by default */
+        max-height: 0;
+        overflow: hidden;
+
+        opacity: 0;
+
+        transition:
+            max-height 0.35s ease,
+            opacity 0.25s ease;
+    }
+
+
+    /* Open menu */
+
+    .nav-links.active {
+        max-height: 600px;
+        opacity: 1;
+    }
+
+
+    .nav-links > a,
+    .dropdown > .dropbtn {
+        width: 100%;
+
+        padding: 18px 25px;
+
+        border-bottom: 1px solid #292929;
+
+        font-size: 13px;
+    }
+
+
+    .nav-links a:hover {
+        background: #222;
+        padding-left: 30px;
+    }
+
+
+    /* Mobile dropdown */
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdown-content {
+        position: static;
+
+        width: 100%;
+
+        display: block;
+
+        background: #0c0c0c;
+
+        border: none;
+
+        box-shadow: none;
+    }
+
+    .dropdown-content a {
+        padding: 14px 40px;
+
+        font-size: 12px;
+
+        color: #aaa;
+
+        border-bottom: 1px solid #202020;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding: 65px 20px 45px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+        line-height: 1.5;
+    }
+
+    .hero-subtitle {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+
+    /* Cards */
+
+    .guide-container {
+        width: 92%;
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        margin-bottom: 50px;
+    }
+
+
+    .card-content {
+        min-height: auto;
+
+        padding: 25px;
+    }
+
+
+    .guide-card p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+
+    .images {
+        height: 230px;
+    }
+}
+
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media screen and (max-width: 400px) {
+
+    .nav-brand {
+        font-size: 9px;
+    }
+
+    .menu-toggle {
+        font-size: 27px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .guide-container {
+        width: 94%;
+    }
+
+    .images {
+        height: 200px;
+    }
+}
